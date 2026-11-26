@@ -2,14 +2,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./gitsona/hero-dark.svg">
-  <img alt="kt (@kanywst). Security, authorization and identity. Builds security tools and authorization engines in Go, Rust and TypeScript, and lands fixes upstream in dex and spire. Upstream: 72 PRs merged in 50 projects. Most days: 316 of 365 days active. Night owl: 47% of commits 21:00–01:00. Generalist: 4 languages cover 80% of the code." src="./gitsona/hero-light.svg" width="100%">
+  <img alt="kt (@kanywst). Security, authorization and identity. Builds security tools and authorization engines in Go, Rust and TypeScript, and lands fixes upstream in dex and spire. Upstream: 72 PRs merged in 50 projects. Most days: 317 of 365 days active. Night owl: 48% of commits 21:00–01:00. Generalist: 4 languages cover 80% of the code." src="./gitsona/hero-light.svg" width="100%">
 </picture>
 
 Builds security tools and authorization engines in Go, Rust and TypeScript, and lands fixes upstream in dex and spire.
 
-**Lately** [visado](https://github.com/kanywst/visado) · [omega](https://github.com/kanywst/omega) · [scoop-bucket](https://github.com/kanywst/scoop-bucket)\
+**Lately** [kanywst.github.io](https://github.com/kanywst/kanywst.github.io) · [visado](https://github.com/kanywst/visado) · [omega](https://github.com/kanywst/omega)\
 **Last merged upstream** [Add goi to Vocabulary](https://github.com/naghim/Awesome-Japanese-Study-Materials/pull/26) in `naghim/Awesome-Japanese-Study-Materials`
 
-Drawn by [gitsona](https://github.com/kanywst/gitsona) from public GitHub activity on 25 Nov 2026.
+Drawn by [gitsona](https://github.com/kanywst/gitsona) from public GitHub activity on 26 Nov 2026.
 
 <!-- gitsona:end -->
