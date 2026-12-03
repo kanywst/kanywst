@@ -13,3 +13,5 @@ Builds security tools and tools for AI agents in Go and TypeScript, and lands fi
 Drawn by [gitsona](https://github.com/kanywst/gitsona) from public GitHub activity on 3 Dec 2026.
 
 <!-- gitsona:end -->
+
+Authentication and authorization projects live in [dyokto](https://github.com/dyokto).
