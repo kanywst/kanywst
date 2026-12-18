@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./gitsona/hero-dark.svg">
-  <img alt="kt (@kanywst). AI agents, security and networking. Upstream: 59 PRs merged in 37 projects. Most days: 327 of 365 days active. Night owl: 46% of commits 21:00–01:00. Generalist: 6 languages cover 80% of the code. Lately: gitsona, kanywst.github.io, codename. Last merged upstream: inspect: set a bundle size limit in open-policy-agent/opa." src="./gitsona/hero-light.svg" width="100%">
+  <img alt="kt (@kanywst). AI agents, security and networking. Upstream: 57 PRs merged in 35 projects. Most days: 327 of 365 days active. Night owl: 45% of commits 22:00–02:00. Generalist: 6 languages cover 80% of the code. Lately: gitsona, kanywst.github.io, codename. Last merged upstream: Update: kanywst.y509 to 1.19.0 in microsoft/winget-pkgs." src="./gitsona/hero-light.svg" width="100%">
 </picture>
 
 <!-- gitsona:end -->
