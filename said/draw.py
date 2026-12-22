@@ -3,6 +3,8 @@
 # ///
 """Draw the newest said/YYYY-MM-DD.md and point README.md at it.
 
+Also lists every line and how long it was up in said/README.md.
+
 uv run said/draw.py
 
 The first paragraph is set big in capitals, the second small, then the signature. Text becomes
@@ -94,8 +96,13 @@ def extent(char):
     return pen.bounds[1] / upem, pen.bounds[3] / upem
 
 
-entry = max(here.glob("????-??-??.md"))
-blocks = [b.strip() for b in entry.read_text().replace("'", "’").split("\n\n")]
+def read(file):
+    return [b.strip() for b in file.read_text().replace("'", "’").split("\n\n")]
+
+
+entries = sorted(here.glob("????-??-??.md"), reverse=True)
+entry = entries[0]
+blocks = read(entry)
 said = blocks[0]
 big = said.upper()
 small = blocks[1] if len(blocks) > 1 and not blocks[1].startswith(">") else ""
@@ -184,3 +191,10 @@ for theme, (color, rainbow, sparks, shine) in THEMES.items():
 
 [said](./said/)
 """)
+
+rows, until = [], "now"
+for file in entries:
+    words = " ".join(b for b in read(file)[:2] if not b.startswith(">")).replace("|", "\\|")
+    rows.append(f"| [{words}](./{file.name}) | {file.stem} – {until} |")
+    until = file.stem
+(here / "README.md").write_text("# said\n\n| Line | Up |\n| --- | --- |\n" + "\n".join(rows) + "\n")
