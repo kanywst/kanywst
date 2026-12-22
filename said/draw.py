@@ -127,8 +127,9 @@ def wrap(text):
 
 size, lines = wrap(big)
 paths = [path(line, size, 0, size * (TOP + i * LEADING)) for i, line in enumerate(lines)]
-base = size * (TOP + (len(lines) - 1) * LEADING) + size * 0.22 + SMALL * 1.3
-paths.append(path(small, SMALL, 4, base))
+base = size * (TOP + (len(lines) - 1) * LEADING) + size * 0.22 + (SMALL * 1.3 if small else 0)
+if small:
+    paths.append(path(small, SMALL, 4, base))
 top = base + SMALL * 0.9
 sign = top + ICON / 2 + SMALL * 0.35
 paths.append(path("— kanywst", SMALL, ICON + 24, sign))
