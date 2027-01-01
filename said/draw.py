@@ -33,6 +33,8 @@ FONT = "https://raw.githubusercontent.com/google/fonts/main/ofl/jost/Jost-Italic
 WEIGHT = 800
 AVATAR = "https://github.com/kanywst.png?size=160"
 WIDTH, SMALL, ICON = 1200, 44, 88
+# Cards drawn by hand: never redrawn here, and the profile links them to this page.
+BY_HAND = {"2027-01-02": "https://kanywst.github.io/hi-there/"}
 THEMES = {
     "light": {
         "ink": "#1f2328",
@@ -219,7 +221,7 @@ entries = sorted((here / "lines").glob("????-??-??.md"), reverse=True)
 rows, until = [], "now"
 for file in entries:
     date, (line, second) = file.stem, read(file)
-    if until == "now" or not (here / f"cards/{date}-light.svg").exists():
+    if date not in BY_HAND and (until == "now" or not (here / f"cards/{date}-light.svg").exists()):
         draw_card(date, line, second)
     period = f"{date} – {until}"
     draw_row(date, line, second, period, until == "now")
@@ -238,8 +240,9 @@ for name, theme in THEMES.items():
 (here / "README.md").write_text("\n\n".join([picture("assets/title", title, 'width="100%"'), *rows]) + "\n")
 
 date, (line, second) = entries[0].stem, read(entries[0])
+card = picture(f"cards/{date}", f"{line} {second}".strip() + " — kanywst", 'width="100%"', "./said")
 (here.parent / "README.md").write_text(
-    picture(f"cards/{date}", f"{line} {second}".strip() + " — kanywst", 'width="100%"', "./said")
+    (f"[{card}]({BY_HAND[date]})" if date in BY_HAND else card)
     + "\n\n["
     + picture("assets/link", "said", 'height="32"', "./said")
     + "](./said/)\n"
