@@ -5,6 +5,3 @@
 
 # Python bytecode
 __pycache__/
-
-# Font fetched by said/draw.py
-said/.font.ttf
