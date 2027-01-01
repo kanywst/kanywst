@@ -33,7 +33,7 @@ FONT = "https://raw.githubusercontent.com/google/fonts/main/ofl/jost/Jost-Italic
 WEIGHT = 800
 AVATAR = "https://github.com/kanywst.png?size=160"
 WIDTH, SMALL, ICON = 1200, 44, 88
-# Cards drawn by hand: never redrawn here, and the profile links them to this page.
+# Cards drawn by hand: never redrawn here. The profile links to this page and shows its picture of the day.
 BY_HAND = {"2027-01-02": "https://kanywst.github.io/hi-there/"}
 THEMES = {
     "light": {
@@ -240,7 +240,8 @@ for name, theme in THEMES.items():
 (here / "README.md").write_text("\n\n".join([picture("assets/title", title, 'width="100%"'), *rows]) + "\n")
 
 date, (line, second) = entries[0].stem, read(entries[0])
-card = picture(f"cards/{date}", f"{line} {second}".strip() + " — kanywst", 'width="100%"', "./said")
+name, base = ("today", BY_HAND[date].rstrip("/")) if date in BY_HAND else (f"cards/{date}", "./said")
+card = picture(name, f"{line} {second}".strip() + " — kanywst", 'width="100%"', base)
 (here.parent / "README.md").write_text(
     (f"[{card}]({BY_HAND[date]})" if date in BY_HAND else card)
     + "\n\n["
